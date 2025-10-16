@@ -1,0 +1,18 @@
+{% if cliente %}
+    <h2>Endereços de {{ cliente.nome }}</h2>
+    <a href="{{ url_for('novo_endereco', cliente_id=cliente.id) }}">Adicionar Endereço</a>
+    <table border="1">
+        <tr><th>Rua</th><th>Cidade</th></tr>
+        {% for e in cliente.enderecos %}
+        <tr><td>{{ e.rua }}</td><td>{{ e.cidade }}</td></tr>
+        {% endfor %}
+    </table>
+    {% elif resultado %}
+    <h2>Consulta com JOIN (Clientes + Endereços)</h2>
+    <table border="1">
+        <tr><th>Cliente</th><th>Rua</th><th>Cidade</th></tr>
+        {% for nome, rua, cidade in resultado %}
+        <tr><td>{{ nome }}</td><td>{{ rua }}</td><td>{{ cidade }}</td></tr>
+        {% endfor %}
+    </table>
+{% endif %}

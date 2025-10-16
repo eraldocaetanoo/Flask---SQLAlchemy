@@ -1,0 +1,6 @@
+<h2>{{ 'Editar' if cliente else 'Novo' }} Cliente</h2>
+<form method="POST">
+    Nome: <input type="text" name="nome" value="{{ cliente.nome if cliente else '' }}"><br>
+    Email: <input type="email" name="email" value="{{ cliente.email if cliente else '' }}"><br>
+    <button type="submit">Salvar</button>
+</form>
